@@ -261,6 +261,85 @@ async function handleResumeUpload(event) {
     }
 }
 
+async function handleQuickResumeUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    
+    const statusDiv = document.getElementById('quickUploadStatus');
+    statusDiv.innerHTML = '<p style="color: var(--primary-color); margin-top: 1rem;"><i class="fas fa-spinner fa-spin"></i> Analyzing your resume and generating recommendations...</p>';
+    
+    const formData = new FormData();
+    formData.append('resume', file);
+    
+    try {
+        const response = await fetch('/api/upload-resume', {
+            method: 'POST',
+            body: formData
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            const extracted = data.data;
+            
+            statusDiv.innerHTML = '<p style="color: #00ff00; margin-top: 1rem;"><i class="fas fa-check-circle"></i> Resume analyzed! Getting your recommendations...</p>';
+            
+            setTimeout(async () => {
+                const requestData = {
+                    skills: extracted.skills || [],
+                    interests: extracted.interests || ['Technology', 'Innovation'],
+                    education: extracted.education || 'Bachelor',
+                    personality: ['analytical', 'detail-oriented', 'problem-solver'],
+                    goals: ['Career Growth', 'High Salary', 'Continuous Learning'],
+                    experience_years: extracted.experience_years || 0
+                };
+                
+                document.querySelector('.quick-start-section').style.display = 'none';
+                document.getElementById('formContainer').style.display = 'none';
+                document.getElementById('loadingContainer').style.display = 'block';
+                
+                try {
+                    const recResponse = await fetch('/api/recommend', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(requestData)
+                    });
+                    
+                    const recData = await recResponse.json();
+                    
+                    if (recData.success) {
+                        recommendationsData = recData.recommendations;
+                        await fetchCurrencyRates();
+                        
+                        setTimeout(() => {
+                            document.getElementById('loadingContainer').style.display = 'none';
+                            document.getElementById('resultsContainer').style.display = 'block';
+                            displayResults(recData.recommendations);
+                            
+                            window.scrollTo({ 
+                                top: document.getElementById('resultsContainer').offsetTop - 100,
+                                behavior: 'smooth' 
+                            });
+                        }, 2000);
+                    } else {
+                        alert('Error getting recommendations: ' + recData.error);
+                        document.getElementById('loadingContainer').style.display = 'none';
+                        document.querySelector('.quick-start-section').style.display = 'block';
+                    }
+                } catch (error) {
+                    alert('Error connecting to server');
+                    document.getElementById('loadingContainer').style.display = 'none';
+                    document.querySelector('.quick-start-section').style.display = 'block';
+                }
+            }, 1500);
+        } else {
+            statusDiv.innerHTML = `<p style="color: #ff0000; margin-top: 1rem;"><i class="fas fa-exclamation-circle"></i> Error: ${data.error}</p>`;
+        }
+    } catch (error) {
+        statusDiv.innerHTML = `<p style="color: #ff0000; margin-top: 1rem;"><i class="fas fa-exclamation-circle"></i> Error uploading resume. Please try again.</p>`;
+    }
+}
+
 document.getElementById('careerForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     
@@ -465,6 +544,7 @@ function startAgain() {
     currentStep = 1;
     
     document.getElementById('resultsContainer').style.display = 'none';
+    document.querySelector('.quick-start-section').style.display = 'block';
     document.getElementById('formContainer').style.display = 'block';
     
     document.querySelectorAll('.form-step').forEach((step, index) => {
@@ -474,6 +554,8 @@ function startAgain() {
     
     document.getElementById('careerForm').reset();
     document.getElementById('uploadStatus').innerHTML = '';
+    document.getElementById('quickUploadStatus').innerHTML = '';
+    document.getElementById('quickResumeFile').value = '';
     
     document.querySelectorAll('.skill-chip, .interest-chip, .personality-chip, .goal-chip').forEach(chip => {
         chip.classList.remove('selected');

@@ -72,6 +72,30 @@
             <p class="section-subtitle">Let our AI analyze your profile and find your perfect career match</p>
         </div>
 
+        <div class="quick-start-section">
+            <div class="quick-start-card">
+                <div class="quick-start-icon">
+                    <i class="fas fa-file-upload"></i>
+                </div>
+                <h3>Quick Start with Resume</h3>
+                <p>Upload your resume and get instant career recommendations powered by AI</p>
+                <div class="quick-upload-area" id="quickUploadArea" onclick="document.getElementById('quickResumeFile').click()">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p><strong>Drop your resume here or click to upload</strong></p>
+                    <p class="upload-hint">PDF format • Get results in seconds</p>
+                    <input type="file" id="quickResumeFile" accept=".pdf" onchange="handleQuickResumeUpload(event)" style="display: none;">
+                </div>
+                <div id="quickUploadStatus"></div>
+            </div>
+            <div class="divider-text">
+                <span>OR</span>
+            </div>
+            <div class="manual-assessment-prompt">
+                <i class="fas fa-edit"></i>
+                <p>Complete the detailed assessment below for more personalized recommendations</p>
+            </div>
+        </div>
+
         <div class="assessment-container">
             <div class="form-container" id="formContainer">
                 <div class="progress-bar">

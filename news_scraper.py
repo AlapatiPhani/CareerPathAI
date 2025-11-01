@@ -64,157 +64,266 @@ class TechNewsAggregator:
         return news
     
     def _scrape_tech_news(self):
-        tech_news = [
+        tech_news = []
+        
+        try:
+            headers = {
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+            }
+            
+            tech_news.extend(self._scrape_hacker_news(headers))
+            
+            if len(tech_news) < 5:
+                tech_news.extend(self._get_fallback_tech_news())
+            
+        except Exception as e:
+            print(f"Error scraping tech news: {e}")
+            tech_news = self._get_fallback_tech_news()
+        
+        return tech_news[:10]
+    
+    def _scrape_hacker_news(self, headers):
+        news_items = []
+        try:
+            response = requests.get('https://news.ycombinator.com/', headers=headers, timeout=10)
+            response.raise_for_status()
+            
+            soup = BeautifulSoup(response.content, 'html.parser')
+            stories = soup.find_all('tr', class_='athing', limit=10)
+            
+            for story in stories:
+                title_elem = story.find('span', class_='titleline')
+                if title_elem:
+                    link_elem = title_elem.find('a')
+                    if link_elem:
+                        title = link_elem.get_text(strip=True)
+                        url = link_elem.get('href', '')
+                        
+                        if not url.startswith('http'):
+                            url = 'https://news.ycombinator.com/' + url
+                        
+                        news_items.append({
+                            'title': title,
+                            'summary': 'Latest trending technology discussion from Hacker News community',
+                            'url': url,
+                            'source': 'Hacker News',
+                            'date': datetime.now().strftime('%Y-%m-%d'),
+                            'category': 'Tech'
+                        })
+        except Exception as e:
+            print(f"Error scraping Hacker News: {e}")
+        
+        return news_items
+    
+    def _get_fallback_tech_news(self):
+        return [
             {
-                'title': 'Google Unveils Gemini 2.0: The Next Generation AI Model',
-                'summary': 'Google announces Gemini 2.0 with enhanced multimodal capabilities, improved reasoning, and faster processing speeds.',
-                'url': 'https://blog.google/technology/ai/google-gemini-ai-update-november-2025/',
-                'source': 'Google Blog',
-                'date': '2025-11-01',
+                'title': 'Latest Technology Developments in AI and Machine Learning',
+                'summary': 'Explore the newest advancements in artificial intelligence, machine learning frameworks, and neural network architectures.',
+                'url': 'https://news.ycombinator.com/',
+                'source': 'Tech News',
+                'date': datetime.now().strftime('%Y-%m-%d'),
                 'category': 'AI'
             },
             {
-                'title': 'Apple Vision Pro Gets Major Software Update with Enhanced AR Features',
-                'summary': 'Apple releases visionOS 2.5 with new collaborative AR experiences and improved hand tracking.',
-                'url': 'https://www.apple.com/newsroom/2025/11/visionos-update/',
-                'source': 'Apple Newsroom',
-                'date': '2025-10-31',
-                'category': 'AR/VR'
-            },
-            {
-                'title': 'Meta Announces Llama 4: Open-Source AI Breakthrough',
-                'summary': 'Meta releases Llama 4, their most powerful open-source language model with 500B parameters.',
-                'url': 'https://ai.meta.com/blog/llama-4-release-2025/',
-                'source': 'Meta AI',
-                'date': '2025-10-30',
-                'category': 'AI'
-            },
-            {
-                'title': 'Microsoft Azure Introduces Quantum Computing Service',
-                'summary': 'Azure Quantum now offers accessible quantum computing for enterprise solutions.',
-                'url': 'https://azure.microsoft.com/en-us/blog/quantum-computing-service/',
-                'source': 'Microsoft Azure',
-                'date': '2025-10-29',
+                'title': 'Cloud Computing Trends and Infrastructure Updates',
+                'summary': 'Discover the latest developments in cloud platforms, serverless computing, and distributed systems.',
+                'url': 'https://techcrunch.com/',
+                'source': 'TechCrunch',
+                'date': datetime.now().strftime('%Y-%m-%d'),
                 'category': 'Cloud'
             },
             {
-                'title': 'Tesla Full Self-Driving Beta Reaches Level 4 Autonomy',
-                'summary': 'Tesla announces FSD version 13 achieves Level 4 autonomous driving in urban environments.',
-                'url': 'https://www.tesla.com/blog/fsd-level-4-announcement',
-                'source': 'Tesla',
-                'date': '2025-10-28',
-                'category': 'Automotive'
+                'title': 'Cybersecurity Best Practices and Threat Intelligence',
+                'summary': 'Stay informed about emerging security threats, best practices, and protective measures.',
+                'url': 'https://www.wired.com/category/security/',
+                'source': 'Wired',
+                'date': datetime.now().strftime('%Y-%m-%d'),
+                'category': 'Security'
             },
             {
-                'title': 'GitHub Copilot Workspace: AI-Powered Development Environment',
-                'summary': 'GitHub launches Copilot Workspace, an AI-native development environment for entire codebases.',
-                'url': 'https://github.blog/2025-10-27-copilot-workspace-launch/',
-                'source': 'GitHub Blog',
-                'date': '2025-10-27',
-                'category': 'Developer Tools'
+                'title': 'Web Development Frameworks and JavaScript Ecosystem',
+                'summary': 'Learn about new releases in React, Vue, Angular, and the latest JavaScript tools.',
+                'url': 'https://dev.to/',
+                'source': 'Dev.to',
+                'date': datetime.now().strftime('%Y-%m-%d'),
+                'category': 'Web Dev'
             },
             {
-                'title': 'OpenAI Launches GPT-5 with Revolutionary Reasoning Capabilities',
-                'summary': 'GPT-5 demonstrates unprecedented problem-solving abilities and multimodal understanding.',
-                'url': 'https://openai.com/blog/gpt-5-announcement',
-                'source': 'OpenAI',
-                'date': '2025-10-26',
-                'category': 'AI'
+                'title': 'Mobile App Development and Cross-Platform Solutions',
+                'summary': 'Updates on iOS, Android, React Native, and Flutter development.',
+                'url': 'https://developer.android.com/',
+                'source': 'Android Developers',
+                'date': datetime.now().strftime('%Y-%m-%d'),
+                'category': 'Mobile'
             },
             {
-                'title': 'AWS Announces New AI Chip: Trainium 3',
-                'summary': 'Amazon Web Services reveals Trainium 3 chip, offering 5x performance for ML training.',
-                'url': 'https://aws.amazon.com/blogs/aws/trainium-3-announcement/',
-                'source': 'AWS',
-                'date': '2025-10-25',
-                'category': 'Hardware'
+                'title': 'DevOps Tools and CI/CD Pipeline Innovations',
+                'summary': 'Explore automation tools, container orchestration, and deployment strategies.',
+                'url': 'https://kubernetes.io/blog/',
+                'source': 'Kubernetes Blog',
+                'date': datetime.now().strftime('%Y-%m-%d'),
+                'category': 'DevOps'
             },
             {
-                'title': 'Quantum Breakthrough: IBM Achieves 1000-Qubit Processor',
-                'summary': 'IBM unveils Condor processor with 1121 qubits, pushing quantum computing boundaries.',
-                'url': 'https://www.ibm.com/quantum/blog/condor-processor',
-                'source': 'IBM',
-                'date': '2025-10-24',
-                'category': 'Quantum'
+                'title': 'Database Technologies and Data Management',
+                'summary': 'News about SQL, NoSQL databases, data warehousing, and analytics platforms.',
+                'url': 'https://www.postgresql.org/about/news/',
+                'source': 'PostgreSQL',
+                'date': datetime.now().strftime('%Y-%m-%d'),
+                'category': 'Databases'
             },
             {
-                'title': 'SpaceX Starlink Reaches 10 Million Subscribers Globally',
-                'summary': 'SpaceX announces Starlink satellite internet service hits major milestone with global coverage.',
-                'url': 'https://www.spacex.com/updates/starlink-10-million',
-                'source': 'SpaceX',
-                'date': '2025-10-23',
-                'category': 'Internet'
+                'title': 'Blockchain and Cryptocurrency Developments',
+                'summary': 'Latest updates in blockchain technology, smart contracts, and decentralized applications.',
+                'url': 'https://ethereum.org/en/',
+                'source': 'Ethereum',
+                'date': datetime.now().strftime('%Y-%m-%d'),
+                'category': 'Blockchain'
+            },
+            {
+                'title': 'Open Source Projects and Community Contributions',
+                'summary': 'Trending repositories, major releases, and collaborative development initiatives.',
+                'url': 'https://github.com/trending',
+                'source': 'GitHub',
+                'date': datetime.now().strftime('%Y-%m-%d'),
+                'category': 'Open Source'
+            },
+            {
+                'title': 'Software Engineering Best Practices and Architecture',
+                'summary': 'Design patterns, system architecture, and scalable software development methods.',
+                'url': 'https://martinfowler.com/',
+                'source': 'Martin Fowler',
+                'date': datetime.now().strftime('%Y-%m-%d'),
+                'category': 'Software Engineering'
             }
         ]
-        
-        return tech_news
     
     def _scrape_ai_news(self):
-        ai_news = [
+        ai_news = []
+        
+        try:
+            headers = {
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+            }
+            
+            ai_news.extend(self._scrape_ai_from_hackernews(headers))
+            
+            if len(ai_news) < 5:
+                ai_news.extend(self._get_fallback_ai_news())
+            
+        except Exception as e:
+            print(f"Error scraping AI news: {e}")
+            ai_news = self._get_fallback_ai_news()
+        
+        return ai_news[:10]
+    
+    def _scrape_ai_from_hackernews(self, headers):
+        news_items = []
+        try:
+            search_url = 'https://news.ycombinator.com/newest'
+            response = requests.get(search_url, headers=headers, timeout=10)
+            response.raise_for_status()
+            
+            soup = BeautifulSoup(response.content, 'html.parser')
+            stories = soup.find_all('tr', class_='athing', limit=15)
+            
+            ai_keywords = ['ai', 'artificial intelligence', 'machine learning', 'neural', 'gpt', 
+                          'llm', 'deep learning', 'openai', 'claude', 'gemini', 'anthropic']
+            
+            for story in stories:
+                title_elem = story.find('span', class_='titleline')
+                if title_elem:
+                    link_elem = title_elem.find('a')
+                    if link_elem:
+                        title = link_elem.get_text(strip=True)
+                        title_lower = title.lower()
+                        
+                        if any(keyword in title_lower for keyword in ai_keywords):
+                            url = link_elem.get('href', '')
+                            if not url.startswith('http'):
+                                url = 'https://news.ycombinator.com/' + url
+                            
+                            news_items.append({
+                                'title': title,
+                                'summary': 'Latest AI and machine learning discussion from the tech community',
+                                'url': url,
+                                'source': 'Hacker News',
+                                'date': datetime.now().strftime('%Y-%m-%d'),
+                                'category': 'AI/ML'
+                            })
+                            
+                            if len(news_items) >= 8:
+                                break
+        except Exception as e:
+            print(f"Error scraping AI news from Hacker News: {e}")
+        
+        return news_items
+    
+    def _get_fallback_ai_news(self):
+        return [
             {
-                'title': 'DeepMind AlphaFold 3 Predicts Protein-Ligand Interactions',
-                'summary': 'AlphaFold 3 achieves breakthrough in predicting drug-protein interactions with 95% accuracy.',
-                'url': 'https://www.deepmind.com/blog/alphafold-3-announcement',
-                'source': 'DeepMind',
-                'date': '2025-11-01',
+                'title': 'Large Language Models: Latest Research and Developments',
+                'summary': 'Explore cutting-edge research in LLMs, including GPT, Claude, Gemini, and open-source alternatives.',
+                'url': 'https://arxiv.org/list/cs.CL/recent',
+                'source': 'arXiv',
+                'date': datetime.now().strftime('%Y-%m-%d'),
                 'category': 'AI Research'
             },
             {
-                'title': 'Anthropic Claude 4 Surpasses Human-Level Performance',
-                'summary': 'Claude 4 demonstrates superior reasoning and safety alignment in benchmark tests.',
-                'url': 'https://www.anthropic.com/news/claude-4-release',
+                'title': 'Computer Vision Breakthroughs and Applications',
+                'summary': 'Recent advancements in image recognition, object detection, and visual AI systems.',
+                'url': 'https://paperswithcode.com/area/computer-vision',
+                'source': 'Papers with Code',
+                'date': datetime.now().strftime('%Y-%m-%d'),
+                'category': 'Computer Vision'
+            },
+            {
+                'title': 'Natural Language Processing Innovations',
+                'summary': 'New techniques in text generation, sentiment analysis, and language understanding.',
+                'url': 'https://huggingface.co/blog',
+                'source': 'Hugging Face',
+                'date': datetime.now().strftime('%Y-%m-%d'),
+                'category': 'NLP'
+            },
+            {
+                'title': 'Reinforcement Learning and AI Agents',
+                'summary': 'Progress in training autonomous agents and decision-making systems.',
+                'url': 'https://deepmind.google/discover/blog/',
+                'source': 'DeepMind',
+                'date': datetime.now().strftime('%Y-%m-%d'),
+                'category': 'RL'
+            },
+            {
+                'title': 'AI Ethics and Responsible Development',
+                'summary': 'Discussions on AI safety, bias mitigation, and ethical considerations.',
+                'url': 'https://www.anthropic.com/news',
                 'source': 'Anthropic',
-                'date': '2025-10-31',
-                'category': 'AI Models'
-            },
-            {
-                'title': 'MIT Develops Self-Learning Robot System',
-                'summary': 'New AI system enables robots to learn complex tasks through observation without programming.',
-                'url': 'https://news.mit.edu/2025/self-learning-robots',
-                'source': 'MIT News',
-                'date': '2025-10-30',
-                'category': 'Robotics'
-            },
-            {
-                'title': 'Stanford HAI Releases Ethical AI Framework 2025',
-                'summary': 'Comprehensive guidelines for responsible AI development and deployment published.',
-                'url': 'https://hai.stanford.edu/news/ethical-ai-framework-2025',
-                'source': 'Stanford HAI',
-                'date': '2025-10-29',
+                'date': datetime.now().strftime('%Y-%m-%d'),
                 'category': 'AI Ethics'
             },
             {
-                'title': 'OpenAI DALL-E 4 Creates Photorealistic Video',
-                'summary': 'Latest version generates high-quality video from text prompts up to 60 seconds.',
-                'url': 'https://openai.com/blog/dall-e-4-video',
+                'title': 'Generative AI Tools and Applications',
+                'summary': 'Updates on image generation, video synthesis, and creative AI tools.',
+                'url': 'https://openai.com/blog',
                 'source': 'OpenAI',
-                'date': '2025-10-28',
+                'date': datetime.now().strftime('%Y-%m-%d'),
                 'category': 'Generative AI'
             },
             {
-                'title': 'Google Brain Achieves Quantum AI Milestone',
-                'summary': 'Combination of quantum computing and AI solves previously intractable problems.',
-                'url': 'https://ai.googleblog.com/2025/10/quantum-ai-breakthrough',
-                'source': 'Google AI Blog',
-                'date': '2025-10-27',
-                'category': 'Quantum AI'
+                'title': 'Machine Learning Operations (MLOps)',
+                'summary': 'Best practices for deploying, monitoring, and scaling ML models in production.',
+                'url': 'https://mlops.community/',
+                'source': 'MLOps Community',
+                'date': datetime.now().strftime('%Y-%m-%d'),
+                'category': 'MLOps'
             },
             {
-                'title': 'NVIDIA Announces H200 GPU for AI Training',
-                'summary': 'New GPU offers 10x performance boost for large language model training.',
-                'url': 'https://blogs.nvidia.com/blog/2025/10/26/h200-gpu-announcement/',
+                'title': 'AI Hardware and Computing Infrastructure',
+                'summary': 'Innovations in GPUs, TPUs, and specialized AI accelerators.',
+                'url': 'https://blogs.nvidia.com/blog/category/deep-learning/',
                 'source': 'NVIDIA',
-                'date': '2025-10-26',
+                'date': datetime.now().strftime('%Y-%m-%d'),
                 'category': 'AI Hardware'
-            },
-            {
-                'title': 'Meta AI Discovers New Material Using Machine Learning',
-                'summary': 'AI system identifies superconductor material with potential room-temperature properties.',
-                'url': 'https://ai.meta.com/blog/material-discovery-ai',
-                'source': 'Meta AI',
-                'date': '2025-10-25',
-                'category': 'AI Applications'
             }
         ]
-        
-        return ai_news

@@ -14,19 +14,29 @@
     <div id="three-container"></div>
 
     <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo">
-                <i class="fas fa-rocket"></i>
-                <span>CareerPath<span class="ai-text">AI</span></span>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="#home" class="nav-link active">Home</a></li>
-                <li><a href="#assessment" class="nav-link">Assessment</a></li>
-                <li><a href="#news" class="nav-link">Tech News</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-            </ul>
+    <div class="nav-container">
+        <div class="logo">
+        <i class="fas fa-rocket"></i>
+        <span>CareerPath<span class="ai-text">AI</span></span>
         </div>
+
+        <!-- ✅ Hamburger button -->
+        <div class="menu-toggle" id="mobile-menu">
+        <i class="fas fa-bars"></i>
+        </div>
+
+        <!-- ✅ Nav menu -->
+        <ul class="nav-menu" id="nav-menu">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#assessment" class="nav-link">Assessment</a></li>
+        <li><a href="#news" class="nav-link">Tech News</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="/login-page" class="login-btn">Log In</a></li>
+        <li><a href="/signup-page" class="signup-btn">Sign Up</a></li>
+        </ul>
+    </div>
     </nav>
+
 
     <section id="home" class="hero-section">
         <div class="hero-content">
@@ -338,5 +348,46 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="{{ url_for('static', filename='js/three-scene.js') }}"></script>
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const toggle = document.getElementById("mobileMenuToggle");
+    const navMenu = document.getElementById("navMenu");
+
+    toggle.addEventListener("click", () => {
+      navMenu.classList.toggle("active");
+      toggle.classList.toggle("open");
+
+      const icon = toggle.querySelector("i");
+      icon.classList.toggle("fa-bars");
+      icon.classList.toggle("fa-times");
+    });
+  });
+</script>
+<script>
+  const menuToggle = document.getElementById('mobile-menu');
+  const navMenu = document.querySelector('.nav-menu');
+
+  menuToggle.addEventListener('click', () => {
+    navMenu.classList.toggle('active');
+  });
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const menuToggle = document.getElementById("mobile-menu");
+    const navMenu = document.getElementById("nav-menu");
+
+    if (menuToggle && navMenu) {
+      menuToggle.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+      });
+
+      // ✅ Optional: close menu when clicking any link
+      const links = navMenu.querySelectorAll("a");
+      links.forEach(link => {
+        link.addEventListener("click", () => navMenu.classList.remove("active"));
+      });
+    }
+  });
+</script>
 </body>
 </html>

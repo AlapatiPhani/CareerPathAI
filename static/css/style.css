@@ -1350,3 +1350,918 @@ input[type="range"]::-webkit-slider-thumb {
         gap: 1.5rem;
     }
 }
+/* === AUTH PAGES (Login / Signup) === */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg-dark);
+  padding-top: 120px;
+}
+
+.auth-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(0, 245, 255, 0.15);
+  box-shadow: 0 0 40px rgba(0, 245, 255, 0.15);
+  border-radius: 25px;
+  padding: 3rem;
+  width: 400px;
+  text-align: center;
+  transition: all 0.4s ease;
+}
+
+.auth-card:hover {
+  box-shadow: 0 0 60px rgba(0, 245, 255, 0.25);
+}
+
+.auth-card h2 {
+  background: var(--gradient-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.auth-card p {
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.auth-card .form-group {
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+
+.auth-card label {
+  font-weight: 600;
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.auth-card input[type="text"],
+.auth-card input[type="email"],
+.auth-card input[type="password"] {
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  border-radius: 12px;
+  border: 1.5px solid rgba(0, 245, 255, 0.25);
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.auth-card input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 20px rgba(0, 245, 255, 0.4);
+}
+
+.auth-card .btn {
+  width: 100%;
+  padding: 0.9rem;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  margin-top: 1rem;
+}
+
+.auth-card .btn-primary {
+  background: var(--gradient-1);
+  color: white;
+  border: none;
+}
+
+.auth-card .btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px rgba(0, 245, 255, 0.5);
+}
+
+.auth-alt {
+  color: var(--text-secondary);
+  margin-top: 1rem;
+}
+
+.auth-alt a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.auth-alt a:hover {
+  text-decoration: underline;
+}
+/* --- Auth Buttons (Login / Signup) --- */
+.nav-menu li a[href="/login-page"],
+.nav-menu li a[href="/signup-page"] {
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+/* Login button – outlined */
+.nav-menu li a[href="/login-page"] {
+  border: 1.5px solid var(--primary-color);
+  color: var(--primary-color);
+  background: transparent;
+}
+
+.nav-menu li a[href="/login-page"]:hover {
+  background: var(--primary-color);
+  color: #fff;
+  box-shadow: 0 0 10px rgba(0, 245, 255, 0.6);
+}
+
+/* Signup button – filled */
+.nav-menu li a[href="/signup-page"] {
+  background: var(--primary-color);
+  color: #fff;
+  border: none;
+  margin-left: 8px;
+}
+
+.nav-menu li a[href="/signup-page"]:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(0, 245, 255, 0.6);
+}
+/* === Auth Page Input Styling (Login & Signup) === */
+.form-container input[type="email"],
+.form-container input[type="password"] {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(0, 245, 255, 0.25);
+  color: var(--text-primary);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(0, 245, 255, 0.1);
+}
+
+/* Hover & Focus Effects */
+.form-container input[type="email"]:focus,
+.form-container input[type="password"]:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 20px rgba(0, 245, 255, 0.4);
+  background: rgba(255, 255, 255, 0.08);
+  transform: scale(1.01);
+}
+
+/* Labels for consistent spacing */
+.form-container label {
+  color: var(--text-primary);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+/* Buttons should also match the main UI */
+.form-container .btn-primary {
+  background: var(--primary-color);
+  border: none;
+  color: #fff;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+
+.form-container .btn-primary:hover {
+  background: #00ffff;
+  box-shadow: 0 0 15px rgba(0, 245, 255, 0.6);
+  transform: translateY(-2px);
+}
+/* === Currency Selector UI Match === */
+#currencySelector {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1.5px solid rgba(0, 245, 255, 0.25);
+    color: var(--text-primary);
+    border-radius: 12px;
+    padding: 0.6rem 1.2rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 245, 255, 0.15);
+    outline: none;
+}
+
+/* Hover and focus effects for glowing look */
+#currencySelector:hover,
+#currencySelector:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 20px rgba(0, 245, 255, 0.4);
+    background: rgba(255, 255, 255, 0.08);
+    transform: scale(1.02);
+}
+
+/* Remove default dropdown arrow and style custom */
+#currencySelector {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: linear-gradient(135deg, rgba(0,245,255,0.4), rgba(0,245,255,0.1));
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1rem;
+}
+/* === Currency Selector Glowing UI Fix === */
+.results-actions #currencySelector {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(0, 245, 255, 0.25);
+    color: var(--text-primary);
+    border-radius: 10px;
+    padding: 0.6rem 2.5rem 0.6rem 1rem;
+    font-size: 1rem;
+    outline: none;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 245, 255, 0.15);
+    transition: all 0.3s ease;
+}
+
+/* Glow on hover/focus */
+.results-actions #currencySelector:hover,
+.results-actions #currencySelector:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 20px rgba(0, 245, 255, 0.4);
+    background: rgba(255, 255, 255, 0.12);
+    transform: scale(1.03);
+}
+
+/* Remove default system arrow and use custom glowing arrow */
+.results-actions #currencySelector {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg fill='cyan' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><polygon points='0,0 20,0 10,10'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 0.8rem;
+}
+/* === Fix for currency dropdown list (dark neon UI) === */
+.results-actions #currencySelector {
+    background: rgba(20, 20, 30, 0.9);
+    border: 1.5px solid var(--primary-color);
+    color: var(--text-primary);
+    border-radius: 10px;
+    padding: 0.6rem 2.5rem 0.6rem 1rem;
+    font-size: 1rem;
+    box-shadow: 0 0 15px rgba(0, 245, 255, 0.3);
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg fill='cyan' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><polygon points='0,0 20,0 10,10'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+/* Hover/focus glow */
+.results-actions #currencySelector:hover,
+.results-actions #currencySelector:focus {
+    background: rgba(30, 30, 45, 0.9);
+    border-color: cyan;
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.4);
+    transform: scale(1.03);
+}
+
+/* Dropdown list (browser support: Chrome, Edge, Firefox) */
+.results-actions #currencySelector option {
+    background-color: #101020;
+    color: #00eaff;
+    padding: 10px;
+    border: none;
+    font-size: 1rem;
+}
+
+/* On hover inside dropdown */
+.results-actions #currencySelector option:hover {
+    background-color: #00eaff;
+    color: #0a0a0a;
+}
+/* === Fix for Education Dropdown to Match Neon UI === */
+.education-section select,
+#education {
+    background: rgba(20, 20, 30, 0.9);
+    border: 1.5px solid var(--primary-color);
+    color: var(--text-primary);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    box-shadow: 0 0 15px rgba(0, 245, 255, 0.3);
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg fill='cyan' height='18' width='18' xmlns='http://www.w3.org/2000/svg'><polygon points='0,0 18,0 9,9'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Hover & focus glow */
+.education-section select:hover,
+.education-section select:focus,
+#education:hover,
+#education:focus {
+    background: rgba(30, 30, 45, 0.95);
+    border-color: cyan;
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.5);
+    transform: scale(1.02);
+}
+
+/* Dropdown option styling */
+.education-section select option,
+#education option {
+    background-color: #101020;
+    color: #00eaff;
+    border: none;
+    padding: 10px;
+    font-size: 1rem;
+}
+
+/* Option hover */
+.education-section select option:hover,
+#education option:hover {
+    background-color: #00eaff;
+    color: #0a0a0a;
+}
+/* 🌐 Responsive adjustments for mobile */
+@media screen and (max-width: 768px) {
+    body {
+        padding: 0 10px;
+        overflow-x: hidden;
+    }
+
+    .container, .form-container, .content {
+        width: 100%;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+
+    h1, h2, h3, p, label, input, select, button {
+        font-size: 1rem;
+    }
+
+    .nav-menu {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+    }
+}
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nav-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+/* === Fix Login & Signup Buttons in Mobile Navbar === */
+@media screen and (max-width: 768px) {
+  .nav-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 0, 0, 0.75);
+    padding: 10px 0;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 245, 255, 0.3);
+  }
+
+  .nav-menu a {
+    width: 80%;
+    text-align: center;
+    padding: 10px 15px;
+    border-radius: 10px;
+    background: rgba(0, 245, 255, 0.08);
+    border: 1px solid rgba(0, 245, 255, 0.3);
+    color: #00f5ff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .nav-menu a:hover {
+    background: rgba(0, 245, 255, 0.15);
+    box-shadow: 0 0 8px rgba(0, 245, 255, 0.3);
+  }
+
+  /* Special styling for Log In & Sign Up */
+  .nav-menu a.login-btn,
+  .nav-menu a.signup-btn {
+    border: 1.5px solid #00f5ff;
+    background: rgba(0, 245, 255, 0.1);
+  }
+
+  .nav-menu a.signup-btn {
+    background: linear-gradient(90deg, #00f5ff, #007bff);
+    color: white;
+    font-weight: 700;
+  }
+}
+/* === Mobile Navbar Fix === */
+.menu-toggle {
+  display: none;
+  font-size: 1.5rem;
+  color: #00f5ff;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.menu-toggle:hover {
+  transform: scale(1.1);
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-menu {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(10, 10, 20, 0.95);
+    position: absolute;
+    top: 70px;
+    right: 10px;
+    width: 75%;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0, 245, 255, 0.2);
+    z-index: 100;
+  }
+
+  .nav-menu.active {
+    display: flex;
+    animation: slideDown 0.4s ease;
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-15px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .nav-menu a {
+    display: block;
+    width: 100%;
+    padding: 10px 0;
+    text-align: center;
+    border-radius: 10px;
+    margin: 5px 0;
+    background: rgba(0, 245, 255, 0.05);
+    border: 1px solid rgba(0, 245, 255, 0.2);
+    color: #00f5ff;
+  }
+
+  .nav-menu a:hover {
+    background: rgba(0, 245, 255, 0.15);
+  }
+
+  .login-btn {
+    background: rgba(0, 245, 255, 0.15);
+  }
+
+  .signup-btn {
+    background: linear-gradient(90deg, #00f5ff, #007bff);
+    color: white;
+  }
+}
+/* ========== NAVBAR FIXES ========== */
+.navbar {
+  width: 100%;
+  padding: 1rem 2rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: rgba(10, 10, 25, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 255, 255, 0.2);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.nav-link {
+  color: white;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #00ffff;
+}
+
+.login-btn,
+.signup-btn {
+  border: 1px solid #00ffff;
+  padding: 0.4rem 1rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+  background-color: #00ffff;
+  color: #000;
+}
+
+.signup-btn {
+  background-color: #00ffff;
+  color: #000;
+  font-weight: 600;
+}
+
+.signup-btn:hover {
+  background-color: #00bfff;
+}
+
+/* 🔹 Hamburger icon (hidden on desktop) */
+.menu-toggle {
+  display: none;
+  cursor: pointer;
+}
+
+.menu-toggle i {
+  font-size: 1.5rem;
+  color: white;
+}
+
+/* 🔹 Mobile view */
+@media (max-width: 768px) {
+  .nav-menu {
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    background: rgba(15, 15, 30, 0.95);
+    flex-direction: column;
+    width: 200px;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 255, 255, 0.2);
+    display: none;
+  }
+
+  .nav-menu.active {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+/* === Navbar Responsive Fix === */
+.menu-toggle {
+  display: none;
+  font-size: 1.8rem;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-menu {
+    display: none;
+    flex-direction: column;
+    background: rgba(0, 0, 0, 0.9);
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    width: 220px;
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 245, 255, 0.2);
+  }
+
+  .nav-menu.active {
+    display: flex;
+  }
+
+  .nav-menu li {
+    margin: 10px 0;
+  }
+
+  .login-btn,
+  .signup-btn {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+  }
+
+  .login-btn {
+    background: transparent;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+  }
+
+  .signup-btn {
+    background: var(--primary-color);
+    color: #000;
+  }
+}
+/* === Responsive Navbar Fix === */
+.menu-toggle {
+  display: none;
+  font-size: 1.8rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.menu-toggle.open i {
+  color: var(--primary-color);
+  transform: rotate(90deg);
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-container {
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-menu {
+    display: none;
+    flex-direction: column;
+    background: rgba(10, 10, 15, 0.95);
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    width: 230px;
+    padding: 20px 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(0, 245, 255, 0.2);
+    z-index: 9999;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 245, 255, 0.25);
+  }
+
+  .nav-menu.active {
+    display: flex;
+    animation: fadeInMenu 0.3s ease-in-out;
+  }
+
+  @keyframes fadeInMenu {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .nav-menu li {
+    margin: 10px 0;
+    text-align: center;
+  }
+
+  .nav-link {
+    color: var(--text-primary);
+    font-weight: 500;
+    padding: 10px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+  }
+
+  .nav-link:hover {
+    color: var(--primary-color);
+    background: rgba(0, 245, 255, 0.1);
+  }
+
+  .login-btn,
+  .signup-btn {
+    display: block;
+    text-align: center;
+    font-weight: 600;
+    padding: 10px;
+    margin-top: 8px;
+    border-radius: 8px;
+  }
+
+  .login-btn {
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    background: transparent;
+  }
+
+  .signup-btn {
+    background: var(--primary-color);
+    color: #000;
+  }
+}
+/* === Styled Dropdown Boxes (Currency & Education) === */
+select {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(0, 245, 255, 0.25);
+  color: var(--text-primary);
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: linear-gradient(135deg, rgba(0,245,255,0.3), rgba(0,245,255,0.1));
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
+}
+
+select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 20px rgba(0, 245, 255, 0.4);
+  background: rgba(255, 255, 255, 0.08);
+  transform: scale(1.01);
+}
+/* === Mobile Navigation Fix === */
+.menu-toggle {
+  display: none;
+  font-size: 1.8rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.menu-toggle:hover {
+  transform: scale(1.1);
+}
+
+/* Hide nav menu on mobile by default */
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    background: rgba(17, 25, 40, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 245, 255, 0.3);
+    border-radius: 15px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+    display: none;
+    width: 200px;
+    z-index: 1000;
+  }
+
+  .nav-menu.active {
+    display: flex;
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  .nav-menu li {
+    width: 100%;
+    margin: 8px 0;
+  }
+
+  .nav-menu a {
+    width: 100%;
+    display: block;
+    padding: 10px;
+    color: var(--text-primary);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+  }
+
+  .nav-menu a:hover {
+    background: rgba(0, 245, 255, 0.15);
+    color: var(--primary-color);
+  }
+}
+
+/* Smooth dropdown animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* ===== Mobile Navigation Fix ===== */
+.menu-toggle {
+  display: none;
+  font-size: 1.8rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.menu-toggle:hover {
+  transform: scale(1.1);
+}
+
+/* Mobile version of navbar */
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: block;
+    z-index: 1001;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    background: rgba(17, 25, 40, 0.95);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 245, 255, 0.3);
+    border-radius: 15px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+    display: none;
+    width: 230px;
+    z-index: 1000;
+  }
+
+  .nav-menu.active {
+    display: flex;
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  .nav-menu li {
+    width: 100%;
+    margin: 10px 0;
+  }
+
+  .nav-menu a {
+    width: 100%;
+    display: block;
+    padding: 10px;
+    color: var(--text-primary);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+  }
+
+  .nav-menu a:hover {
+    background: rgba(0, 245, 255, 0.15);
+    color: var(--primary-color);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.ai-text {
+  color: #00e0ff; /* the same neon cyan as in your index.html */
+  font-weight: 700;
+}
+.logo i {
+  color: #00e0ff;
+  margin-right: 8px;
+}
+
+
+

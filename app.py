@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, redirect, render_template, request, jsonify
 from flask_cors import CORS
 import os
 from datetime import datetime, timedelta
@@ -147,6 +147,68 @@ def get_currency_rates():
             'success': False,
             'error': str(e)
         }), 500
+    # ---------------- LOGIN & SIGNUP ROUTES ---------------- #
+
+@app.route('/login-page')
+def login_page():
+    return render_template('login.html')
+
+@app.route('/signup-page')
+def signup_page():
+    return render_template('signup.html')
+
+
+# ✅ SIGNUP POST (handles form data)
+@app.route('/signup', methods=['POST'])
+def signup():
+    email = request.form.get('email')
+    password = request.form.get('password')
+
+    if not email or not password:
+        return render_template('signup.html', error="Please fill in all fields")
+
+    # Save user (basic example using local JSON)
+    users_file = "users.json"
+    if os.path.exists(users_file):
+        with open(users_file, "r") as f:
+            users = json.load(f)
+    else:
+        users = {}
+
+    if email in users:
+        return render_template('signup.html', error="User already exists")
+
+    users[email] = password
+    with open(users_file, "w") as f:
+        json.dump(users, f)
+
+    return redirect('/login-page')
+
+
+# ✅ LOGIN POST
+@app.route('/login', methods=['POST'])
+def login():
+    email = request.form.get('email')
+    password = request.form.get('password')
+
+    users_file = "users.json"
+    if os.path.exists(users_file):
+        with open(users_file, "r") as f:
+            users = json.load(f)
+    else:
+        users = {}
+
+    if email not in users:
+        return render_template('login.html', error="User not found")
+
+    if users[email] != password:
+        return render_template('login.html', error="Incorrect password")
+
+    return redirect('/')
+
+    
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
+ 
+ 
